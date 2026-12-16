@@ -27,8 +27,6 @@ export default function HomePage() {
       <section className="hero">
         <p className="hello">Hi, my name is</p>
         <h1>Yonis Abokar.</h1>
-        <h2>Software engineer in Toronto.</h2>
-        <p className="lede">DiscordAI, a job search desk, and a driving-school platform.</p>
         <a className="resume resume-lg" href="mailto:yabokar@gmail.com">
           Get in touch
         </a>
