@@ -6,7 +6,7 @@ export type Hour = (typeof HOURS)[number]
 
 export type Modality = "MRI" | "CT" | "Ultrasound" | "X-ray"
 
-export type ParsedReferral = {
+export type Referral = {
   patient: string
   dob: string
   phone: string
@@ -15,6 +15,11 @@ export type ParsedReferral = {
   site: string
   referrer: string
   hour: Hour
+  memberId: string
+  contrast: boolean
+  allergy: boolean
+  studyKey: string
+  note: string
 }
 
 export type ParseGap = {
@@ -24,31 +29,38 @@ export type ParseGap = {
 
 export type ParseOk = {
   ok: true
-  referral: ParsedReferral
+  referral: Referral
 }
 
 export type ParseResult = ParseOk | ParseGap
 
-export type Claim = {
+export type Order = {
   orderId: string
   patient: string
-  site: string
-  modality: Modality
-  hour: Hour
+  dob: string
+  phone: string
   exam: string
+  modality: Modality
+  site: string
+  hour: Hour
+  referrer: string
+  studyKey: string
 }
 
-export type Board = {
-  claims: Claim[]
+export type Desk = {
+  orders: Order[]
   nextId: number
 }
 
 export type StepKind =
   | "received"
   | "parsed"
-  | "order_created"
+  | "duplicate"
+  | "coverage"
+  | "safety"
+  | "routed"
   | "slot_claimed"
-  | "slot_refused"
+  | "held"
   | "reminder_queued"
 
 export type Step = {
@@ -56,21 +68,27 @@ export type Step = {
   detail: string
 }
 
-export type IntakeStatus = "booked" | "refused" | "incomplete"
+export type DecisionKind = "booked" | "moved" | "held" | "duplicate"
 
-export type IntakeResult = {
-  board: Board
-  steps: Step[]
-  referral: ParsedReferral | null
+export type Decision = {
+  kind: DecisionKind
   orderId: string | null
-  status: IntakeStatus
-  nextOpen: Hour | null
+  headline: string
+  steps: Step[]
+  referral: Referral | null
+  desk: Desk
+  site: string | null
+  hour: Hour | null
 }
 
-export function emptyBoard(): Board {
-  return { claims: [], nextId: 1001 }
+export function emptyDesk(): Desk {
+  return { orders: [], nextId: 1001 }
 }
 
 export function isHour(value: string): value is Hour {
   return (HOURS as readonly string[]).includes(value)
+}
+
+export function studyKey(patient: string, dob: string, exam: string): string {
+  return `${patient.trim().toLowerCase()}|${dob.trim()}|${exam.trim().toLowerCase()}`
 }
