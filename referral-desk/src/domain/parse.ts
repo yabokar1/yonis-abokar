@@ -1,14 +1,21 @@
-import { isHour, type Hour, type Modality, type ParseResult } from "./types"
+import { canonicalSite } from "./scanners"
+import { statesAllergy, usesContrast } from "./safety"
+import { isHour, studyKey, type Hour, type Modality, type ParseResult } from "./types"
 
 const FIELD =
-  /^(from|to|re|patient|dob|phone|when|exam|site|referring)\s*:\s*(.+)$/i
+  /^(from|to|re|patient|dob|phone|when|exam|site|referring|member|allergy)\s*:\s*(.+)$/i
 
 export function parseReferral(text: string): ParseResult {
   const fields = new Map<string, string>()
+  const notes: string[] = []
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim()
+    if (!line || line.toUpperCase() === "FAX") continue
     const match = line.match(FIELD)
-    if (!match) continue
+    if (!match) {
+      notes.push(line)
+      continue
+    }
     const key = match[1].toLowerCase()
     const value = match[2].trim()
     if (key === "re" || key === "exam") fields.set("exam", value)
@@ -21,10 +28,11 @@ export function parseReferral(text: string): ParseResult {
   const dob = fields.get("dob") ?? ""
   const phone = fields.get("phone") ?? ""
   const exam = fields.get("exam") ?? ""
-  const site = fields.get("site") ?? ""
+  const site = fields.has("site") ? canonicalSite(fields.get("site") ?? "") : ""
   const referrer = cleanReferrer(fields.get("referrer") ?? "")
   const hour = fields.has("when") ? readHour(fields.get("when") ?? "") : null
   const modality = exam ? modalityOf(exam) : null
+  const note = [fields.get("allergy"), ...notes].filter(Boolean).join(" ")
 
   const missing: string[] = []
   if (!patient) missing.push("patient")
@@ -42,7 +50,21 @@ export function parseReferral(text: string): ParseResult {
 
   return {
     ok: true,
-    referral: { patient, dob, phone, exam, modality, site, referrer, hour },
+    referral: {
+      patient,
+      dob,
+      phone,
+      exam,
+      modality,
+      site,
+      referrer,
+      hour,
+      memberId: (fields.get("member") ?? "").toUpperCase(),
+      contrast: usesContrast(exam, note),
+      allergy: statesAllergy(note),
+      studyKey: studyKey(patient, dob, exam),
+      note,
+    },
   }
 }
 
