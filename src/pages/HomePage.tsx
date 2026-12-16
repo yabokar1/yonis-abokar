@@ -1,51 +1,150 @@
-import { Link } from "react-router-dom"
-import { projects } from "../content"
+import { useState } from "react"
+import { projects, roles } from "../content"
 import Thumb from "../components/Thumb"
 
+const skills = [
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "C#",
+  "React",
+  "React Native",
+  "Node.js",
+  "GraphQL",
+  "PostgreSQL",
+  "Docker",
+  "AWS",
+  "Flask",
+]
+
 export default function HomePage() {
+  const [active, setActive] = useState(0)
+  const role = roles[active]
+
   return (
-    <div className="page">
+    <div className="page home">
       <section className="hero">
-        <p className="kicker">Toronto · Software Engineer</p>
-        <h1>I build products, APIs, and data systems.</h1>
+        <p className="hello">Hi, my name is</p>
+        <h1>Yonis Abokar.</h1>
+        <h2>I build products, APIs, and data systems.</h2>
         <p className="lede">
-          Full Stack Developer. The driving-school platform is in production. Relay and SafeGPT are
-          full-stack apps: a client, an API, and a database. Each card opens the site.
+          I am a software engineer in Toronto. The driving-school platform is in production. Relay
+          and SafeGPT are full-stack apps: a client, an API, and a database.
         </p>
-        <div className="hero-actions">
-          <a className="pill" href="mailto:yabokar@gmail.com">
-            Get in touch
-          </a>
-          <Link className="pill ghost" to="/experience">
-            Experience
-          </Link>
+        <a className="resume resume-lg" href="mailto:yabokar@gmail.com">
+          Get in touch
+        </a>
+      </section>
+
+      <section id="about" className="block">
+        <h2 className="section-title">
+          <span>01.</span> About
+        </h2>
+        <div className="about-grid">
+          <div>
+            <p>
+              Honours Bachelor of Software Engineering, York University. AWS Certified Cloud
+              Practitioner, 2024. I spend most of my time on full-stack products and the data
+              systems behind them.
+            </p>
+            <p>
+              Recent work includes a production booking platform for a driving school, C# tools for
+              acoustic leak detection, and the anonymization pipeline that SafeGPT is built from.
+            </p>
+            <p>A few tools I use often:</p>
+            <ul className="skill-grid">
+              {skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="portrait" aria-hidden="true">
+            <span>YA</span>
+          </div>
         </div>
       </section>
 
-      <section className="catalog" aria-labelledby="work-heading">
-        <div className="catalog-head">
-          <h2 id="work-heading">Projects</h2>
-          <p>Click a card to open the site.</p>
+      <section id="experience" className="block">
+        <h2 className="section-title">
+          <span>02.</span> Where I’ve worked
+        </h2>
+        <div className="jobs">
+          <div className="job-tabs" role="tablist" aria-label="Roles">
+            {roles.map((item, index) => (
+              <button
+                key={`${item.org}-${item.period}`}
+                type="button"
+                role="tab"
+                id={`tab-${index}`}
+                aria-selected={index === active}
+                aria-controls={`panel-${index}`}
+                className={index === active ? "is-active" : undefined}
+                onClick={() => setActive(index)}
+              >
+                {item.org}
+              </button>
+            ))}
+          </div>
+          <div
+            className="job-panel"
+            role="tabpanel"
+            id={`panel-${active}`}
+            aria-labelledby={`tab-${active}`}
+          >
+            <h3>
+              {role.title} <span>@ {role.org}</span>
+            </h3>
+            <p className="job-when">
+              {role.period} · {role.place}
+            </p>
+            <ul>
+              {role.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="card-grid">
-          {projects.map((project) => (
-            <a key={project.slug} className="course-card" href={project.href} target="_blank" rel="noreferrer">
-              <Thumb kind={project.thumb} />
-              <div className="course-body">
-                <h3>{project.title}</h3>
-                <p className="by">Yonis Abokar</p>
-                <p className="course-summary">{project.summary}</p>
-                <div className="track" aria-hidden="true">
-                  <span />
-                </div>
-                <div className="course-meta">
-                  <span>{project.status}</span>
-                  <span className="open">Open</span>
-                </div>
+      </section>
+
+      <section id="work" className="block">
+        <h2 className="section-title">
+          <span>03.</span> Some things I’ve built
+        </h2>
+        <ol className="featured">
+          {projects.map((project, index) => (
+            <li key={project.slug} className={index % 2 === 1 ? "flip" : undefined}>
+              <a className="featured-media" href={project.href} target="_blank" rel="noreferrer">
+                <Thumb kind={project.thumb} />
+              </a>
+              <div className="featured-copy">
+                <p className="featured-kicker">{project.status}</p>
+                <h3>
+                  <a href={project.href} target="_blank" rel="noreferrer">
+                    {project.title}
+                  </a>
+                </h3>
+                <p>{project.summary}</p>
+                <a className="featured-link" href={project.href} target="_blank" rel="noreferrer">
+                  Open
+                </a>
               </div>
-            </a>
+            </li>
           ))}
-        </div>
+        </ol>
+      </section>
+
+      <section id="contact" className="block contact">
+        <h2 className="section-title center">
+          <span>04.</span> What’s next?
+        </h2>
+        <h3>Get in touch</h3>
+        <p className="lede">
+          I am looking for a software role in Toronto. If you have a product to build or a seat to
+          fill, write me.
+        </p>
+        <a className="resume resume-lg" href="mailto:yabokar@gmail.com">
+          yabokar@gmail.com
+        </a>
       </section>
     </div>
   )
