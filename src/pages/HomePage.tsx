@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import { projects, roles } from "../content"
 import Thumb from "../components/Thumb"
 
@@ -26,11 +27,8 @@ export default function HomePage() {
       <section className="hero">
         <p className="hello">Hi, my name is</p>
         <h1>Yonis Abokar.</h1>
-        <h2>I build products, APIs, and data systems.</h2>
-        <p className="lede">
-          I am a software engineer in Toronto. The driving-school platform is in production. Relay
-          and SafeGPT are full-stack apps: a client, an API, and a database.
-        </p>
+        <h2>Software engineer in Toronto.</h2>
+        <p className="lede">DiscordAI, a job search desk, and a driving-school platform.</p>
         <a className="resume resume-lg" href="mailto:yabokar@gmail.com">
           Get in touch
         </a>
@@ -113,20 +111,37 @@ export default function HomePage() {
         <ol className="featured">
           {projects.map((project, index) => (
             <li key={project.slug} className={index % 2 === 1 ? "flip" : undefined}>
-              <a className="featured-media" href={project.href} target="_blank" rel="noreferrer">
-                <Thumb kind={project.thumb} />
-              </a>
+              {project.to ? (
+                <Link className="featured-media" to={project.to}>
+                  <Thumb kind={project.thumb} />
+                </Link>
+              ) : (
+                <a className="featured-media" href={project.href} target="_blank" rel="noreferrer">
+                  <Thumb kind={project.thumb} />
+                </a>
+              )}
               <div className="featured-copy">
                 <p className="featured-kicker">{project.status}</p>
                 <h3>
-                  <a href={project.href} target="_blank" rel="noreferrer">
-                    {project.title}
-                  </a>
+                  {project.to ? (
+                    <Link to={project.to}>{project.title}</Link>
+                  ) : (
+                    <a href={project.href} target="_blank" rel="noreferrer">
+                      {project.title}
+                    </a>
+                  )}
                 </h3>
                 <p>{project.summary}</p>
-                <a className="featured-link" href={project.href} target="_blank" rel="noreferrer">
-                  Open
-                </a>
+                <span className="featured-actions">
+                  {project.to ? (
+                    <Link className="featured-link" to={project.to}>
+                      Case study
+                    </Link>
+                  ) : null}
+                  <a className="featured-link" href={project.href} target="_blank" rel="noreferrer">
+                    {project.to ? "GitHub" : "Open"}
+                  </a>
+                </span>
               </div>
             </li>
           ))}

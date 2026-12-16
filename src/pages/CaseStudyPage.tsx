@@ -1,8 +1,70 @@
 import { Link, useParams } from "react-router-dom"
-import { learnedPaper, proactiveSite } from "../content"
+import { discordRepo, learnedPaper, proactiveSite, shortlistRepo } from "../content"
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
+
+  if (slug === "discordai") {
+    return (
+      <div className="page narrow">
+        <p className="back">
+          <Link to="/">All projects</Link>
+        </p>
+        <p className="kicker">React 19 · voice</p>
+        <h1>DiscordAI</h1>
+        <p className="lede">
+          A team desk with text channels and WebRTC voice. Socket.IO says who joined. The
+          microphone goes from one browser to the other.
+        </p>
+        <p>
+          <a className="pill" href={discordRepo} target="_blank" rel="noreferrer">
+            Open the repository
+          </a>
+        </p>
+        <div className="prose">
+          <h2>What shipped</h2>
+          <ul>
+            <li>React 19 client, with Socket.IO for presence and call setup.</li>
+            <li>WebRTC voice between the browsers in the room.</li>
+            <li>Guide answers from the channel you have open.</li>
+            <li>Late join writes what was decided in channels you have not read yet.</li>
+            <li>A loss meter for delay and inbound audio that never arrived.</li>
+            <li>Noise suppression on the microphone before the room hears it.</li>
+          </ul>
+        </div>
+      </div>
+    )
+  }
+
+  if (slug === "job-search-desk") {
+    return (
+      <div className="page narrow">
+        <p className="back">
+          <Link to="/">All projects</Link>
+        </p>
+        <p className="kicker">Job search</p>
+        <h1>Job Search Desk</h1>
+        <p className="lede">
+          Upload a resume, read ranked job tabs, and draft a letter. The desk does not submit
+          applications.
+        </p>
+        <p>
+          <a className="pill" href={shortlistRepo} target="_blank" rel="noreferrer">
+            Open the repository
+          </a>
+        </p>
+        <div className="prose">
+          <h2>What shipped</h2>
+          <ul>
+            <li>Resume upload is what the ranker reads.</li>
+            <li>Jobs sit in ranked tabs.</li>
+            <li>A draft letter stays on the desk for you to read.</li>
+            <li>It does not log into a board, fill an application, or send the letter.</li>
+          </ul>
+        </div>
+      </div>
+    )
+  }
 
   if (slug === "proactive-drivers") {
     return (

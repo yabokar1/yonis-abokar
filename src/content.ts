@@ -4,10 +4,34 @@ export type Project = {
   summary: string
   status: string
   href: string
-  thumb: "drivers" | "agent" | "chat" | "paper"
+  thumb: "drivers" | "agent" | "voice" | "desk" | "paper"
+  to?: string
 }
 
+export const discordRepo = "https://github.com/yabokar1/DiscordAI"
+
+export const shortlistRepo = "https://github.com/yabokar1/shortlist"
+
 export const projects: Project[] = [
+  {
+    slug: "discordai",
+    title: "DiscordAI",
+    summary:
+      "React 19, Socket.IO, and WebRTC voice. Guide, late join, a loss meter, and noise suppression.",
+    status: "GitHub",
+    href: discordRepo,
+    thumb: "voice",
+    to: "/work/discordai",
+  },
+  {
+    slug: "job-search-desk",
+    title: "Job Search Desk",
+    summary: "Resume upload, ranked job tabs, and draft letters. It does not submit applications.",
+    status: "GitHub",
+    href: shortlistRepo,
+    thumb: "desk",
+    to: "/work/job-search-desk",
+  },
   {
     slug: "proactive-drivers",
     title: "Proactive Drivers",
@@ -15,14 +39,6 @@ export const projects: Project[] = [
     status: "Live site",
     href: "https://proactivedriversinc.com/",
     thumb: "drivers",
-  },
-  {
-    slug: "relay",
-    title: "Relay",
-    summary: "Full-stack studio chat. The API stores every message and delivers it live.",
-    status: "Live site",
-    href: "https://legends-insider-stored-provider.trycloudflare.com",
-    thumb: "chat",
   },
   {
     slug: "safegpt",

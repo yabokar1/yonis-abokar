@@ -7,6 +7,8 @@ const titleFor = (pathname: string) => {
   if (pathname.startsWith("/graphql")) return "Field Desk GraphQL — Yonis Abokar"
   if (pathname.startsWith("/mesh")) return "Northline — Yonis Abokar"
   if (pathname.startsWith("/pipeline")) return "Copperline ETL — Yonis Abokar"
+  if (pathname.startsWith("/work/discordai")) return "DiscordAI — Yonis Abokar"
+  if (pathname.startsWith("/work/job-search-desk")) return "Job Search Desk — Yonis Abokar"
   if (pathname.startsWith("/work/proactive-drivers")) return "Proactive Drivers — Yonis Abokar"
   if (pathname.startsWith("/work/learnedwmp")) return "LearnedWMP — Yonis Abokar"
   if (pathname.startsWith("/experience")) return "Experience — Yonis Abokar"

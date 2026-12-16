@@ -3,7 +3,8 @@ import type { Project } from "../content"
 const art: Record<Project["thumb"], { bg: string; fg: string; label: string }> = {
   drivers: { bg: "#111111", fg: "#ffffff", label: "BOOK" },
   agent: { bg: "#14532d", fg: "#ffffff", label: "PHI" },
-  chat: { bg: "#292524", fg: "#ffffff", label: "CHAT" },
+  voice: { bg: "#1e1b4b", fg: "#ffffff", label: "CALL" },
+  desk: { bg: "#1c1917", fg: "#ffffff", label: "JOBS" },
   paper: { bg: "#18181b", fg: "#ffffff", label: "SIG" },
 }
 
@@ -27,13 +28,18 @@ export default function Thumb({ kind }: { kind: Project["thumb"] }) {
             <circle cx="160" cy="74" r="6" fill="#86efac" />
           </>
         )}
-        {kind === "chat" && (
+        {kind === "voice" && (
           <>
-            <rect x="24" y="54" width="52" height="40" rx="8" fill="#e7e5e4" />
-            <rect x="98" y="54" width="52" height="40" rx="8" fill="#e7e5e4" />
-            <rect x="172" y="54" width="52" height="40" rx="8" fill="#e7e5e4" />
-            <rect x="246" y="54" width="52" height="40" rx="8" fill="#e7e5e4" />
-            <path d="M76 74 H98 M150 74 H172 M224 74 H246" stroke="#d6d3d1" strokeWidth="3" />
+            <circle cx="70" cy="74" r="18" fill="#c7d2fe" />
+            <circle cx="160" cy="74" r="28" fill="#eef2ff" />
+            <circle cx="250" cy="74" r="18" fill="#c7d2fe" />
+          </>
+        )}
+        {kind === "desk" && (
+          <>
+            <rect x="36" y="36" width="248" height="22" rx="4" fill="#fafaf9" />
+            <rect x="36" y="68" width="248" height="22" rx="4" fill="#e7e5e4" />
+            <rect x="36" y="100" width="180" height="22" rx="4" fill="#a8a29e" />
           </>
         )}
         {kind === "paper" && (
