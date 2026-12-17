@@ -1,0 +1,9 @@
+[project]
+name = "ship-harness"
+version = "0.1.0"
+description = "A Python harness. A .py extension decides what ships, and writes the reason."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
