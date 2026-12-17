@@ -120,8 +120,8 @@ function ask(line: Rule, reply: string): Decision {
 
 function handoff(line: Rule | null, reason: string): Decision {
   const reply = line
-    ? `${reason} Source ${line.id}.`
-    : reason
+    ? `Hand the thread to a licensed broker. Source ${line.id}.`
+    : "Hand the thread to a licensed broker."
   return { kind: "handoff", reply, rule: line, reason }
 }
 
