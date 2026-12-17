@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\pagestyle{empty}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\bfseries\normalsize\uppercase}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\begin{document}
+\begin{center}
+{\LARGE Yonis Abokar}\\[3pt]
+\href{mailto:yabokar@gmail.com}{yabokar@gmail.com}
+\quad|\quad
+\href{https://linkedin.com/in/yonisabokar}{linkedin.com/in/yonisabokar}
+\quad|\quad
+\href{https://github.com/yabokar1}{github.com/yabokar1}
+\quad|\quad
+\href{https://yabokar1.github.io/yonis-abokar}{yabokar1.github.io/yonis-abokar}
+\end{center}
+
+\section{Experience}
+\noindent\textbf{Mueller Co. | Data Analyst (Data Engineering)}\hfill Feb 2025 -- Present
+\begin{itemize}
+  \item Own the nightly pipeline that consolidates acoustic recordings from 8 utility sites into a leak dashboard, cutting review from hours to a 10-minute check.
+  \item Built C\# services for 15 prototype sensors sampling at 100--1000 Hz. FFT correlation cut false leak alerts by 35\%.
+  \item Replaced manual client reports with AWS SES alerts.
+\end{itemize}
+
+\noindent\textbf{Tectmind | Software Engineer}\hfill May 2024 -- Feb 2025
+\begin{itemize}
+  \item Built a LangGraph assistant that turns plain-language questions into PostGIS queries for non-technical users.
+  \item Cut a regulatory CSV refresh from 2 days to under 1 hour. Node.js and Flask APIs serve a Mapbox 3D map.
+  \item Cut map query latency by 90\% with spatial indexes, and release time from 25 to 5 minutes with GitHub Actions to AWS.
+\end{itemize}
+
+\noindent\textbf{DITA Research Lab, York University | Software Engineer Intern}\hfill Jan 2023 -- Apr 2024
+\begin{itemize}
+  \item Shipped a full-stack inference platform: Angular, a Flask API, Docker, and SageMaker endpoints.
+  \item Anonymized records with the OpenAI API and indexed them in Elasticsearch for privacy-safe search.
+\end{itemize}
+
+\noindent\textbf{DITA Research Lab, York University | Machine Learning Research Intern}\hfill May 2021 -- Aug 2022
+\begin{itemize}
+  \item Cut batch query time by 83\% with multi-threaded Python and Kafka.
+  \item Predicted TPC-C working memory from IBM Db2 query features at 91\% accuracy on unseen workloads. Co-author, LearnedWMP, SIGMOD Companion.
+\end{itemize}
+
+\noindent\textbf{CIBC | Application Developer Intern}\hfill Sep 2019 -- Sep 2020
+\begin{itemize}
+  \item Cut ServiceNow ticket creation time by 95\% with a C\# and Selenium bridge from SharePoint.
+\end{itemize}
+
+\section{Projects}
+\noindent\textbf{Proactive Drivers} \textbar\ Freelance \textbar\ \href{https://proactivedriversinc.com}{proactivedriversinc.com}
+\begin{itemize}
+  \item G2 and G lesson booking: React, Node, Prisma, PostgreSQL, AWS Amplify, and a React Native instructor app.
+  \item A LangChain agent (gpt-4o-mini) ranks open instructor hours from lesson history and preferred days. A conditional update claims the slot so two students cannot book it.
+  \item Expo Location posts GPS every 15 seconds or 40 metres. Students with that lesson see the instructor before pickup. SMTP sends invites and lesson messages.
+\end{itemize}
+
+\noindent\textbf{DiscordAI} \textbar\ \href{https://github.com/yabokar1/DiscordAI}{github.com/yabokar1/DiscordAI}
+\begin{itemize}
+  \item React 19 desk with Socket.IO signaling and WebRTC voice. An OpenAI agent summarizes unread channels when someone joins.
+  \item A neural frame codec compresses a picture from about 20 KB to 3.4 KB. RNNoise runs on the microphone in an AudioWorklet.
+\end{itemize}
+
+\section{Skills}
+\textbf{AI engineering:} LangChain, LangGraph, OpenAI, RAG, agents\\
+\textbf{Languages:} Python, TypeScript, JavaScript, C\#, SQL\\
+\textbf{Full stack:} React, React Native, Node.js, Flask, Angular, .NET, Prisma, PostgreSQL, PostGIS\\
+\textbf{Cloud:} AWS (Amplify, S3, EC2, RDS, App Runner, SageMaker, SES), Docker, Terraform, GitHub Actions\\
+\textbf{Data:} Elasticsearch, Kafka, Redis, ETL
+
+\section{Education}
+\noindent\textbf{York University} \textbar\ Honours Bachelor of Software Engineering, Lassonde School of Engineering
+\end{document}

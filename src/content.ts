@@ -35,10 +35,12 @@ export const projects: Project[] = [
   {
     slug: "proactive-drivers",
     title: "Proactive Drivers",
-    summary: "Production booking platform for a driving school.",
+    summary:
+      "G2 and G lesson booking. A LangChain agent ranks open instructor hours. Live GPS before pickup.",
     status: "Live site",
     href: "https://proactivedriversinc.com/",
     thumb: "drivers",
+    to: "/work/proactive-drivers",
   },
   {
     slug: "safegpt",
@@ -77,9 +79,9 @@ export const roles: Role[] = [
     place: "Toronto",
     period: "May 2026 — Present",
     points: [
-      "Shipped the school's site, student booking, admin desk, and React Native app.",
-      "Booking claims a slot only if it is still open, so two students cannot take the same hour.",
-      "Web app is on AWS Amplify. The database is reached through the API.",
+      "React, Node, Prisma, and PostgreSQL for G2 and G booking, on AWS Amplify, plus a React Native instructor app.",
+      "A LangChain agent ranks open hours from lesson history. A conditional update claims the slot so it cannot be double-booked.",
+      "The instructor app posts GPS on the way. Students with that lesson see the last position before pickup.",
     ],
   },
   {

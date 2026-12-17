@@ -75,8 +75,9 @@ export default function CaseStudyPage() {
         <p className="kicker">Freelance · production</p>
         <h1>Proactive Drivers</h1>
         <p className="lede">
-          Booking, student accounts, and an admin desk for an Ontario driving school. React,
-          TypeScript, Node, PostgreSQL, and a React Native app. The source repository is private.
+          Booking for an Ontario driving school. Students schedule G2 and G lessons against
+          instructor hours. A LangChain agent ranks the open ones. The instructor shares GPS on
+          the way to pickup.
         </p>
         <p>
           <a className="pill" href={proactiveSite} target="_blank" rel="noreferrer">
@@ -86,17 +87,13 @@ export default function CaseStudyPage() {
         <div className="prose">
           <h2>What shipped</h2>
           <ul>
-            <li>Public site, student dashboard, and admin schedule.</li>
-            <li>Lesson booking that claims a slot only if it is still open.</li>
-            <li>Invite-only accounts, with student, instructor, and admin roles.</li>
-            <li>Web on AWS Amplify. Postgres is not exposed as a public API.</li>
+            <li>React and TypeScript web app, Node and Express API, Prisma, PostgreSQL. Web on AWS Amplify. React Native and Expo for the instructor.</li>
+            <li>Student, instructor, and admin roles. Invite links activate a student account. License type is G1, G2, or G.</li>
+            <li>Open hours are availability rows for an instructor. Booking runs in a transaction: a conditional update marks the slot taken only while it is free, and an overlapping lesson is rejected.</li>
+            <li>LangChain with gpt-4o-mini, temperature 0.2, ranks unbooked slots 30 days out from the student's lesson history and preferred days. The admin route streams a schedule for every active package.</li>
+            <li>Expo Location watches the instructor and posts coordinates every 15 seconds or 40 metres. A student with a scheduled lesson reads the last position and the pickup address.</li>
+            <li>SMTP mail sends student invites, instructor replies, and inquiry replies. The model ranks times. It does not write the email.</li>
           </ul>
-          <h2>The bug worth talking about</h2>
-          <p>
-            Two students can both see a free hour. The write runs in a transaction. A conditional
-            update marks the slot booked only when it is still free, and a second lesson in the
-            same instructor window is rejected.
-          </p>
         </div>
       </div>
     )

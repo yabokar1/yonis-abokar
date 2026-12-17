@@ -137,7 +137,7 @@ export default function HomePage() {
                     </Link>
                   ) : null}
                   <a className="featured-link" href={project.href} target="_blank" rel="noreferrer">
-                    {project.to ? "GitHub" : "Open"}
+                    {project.href.includes("github.com") ? "GitHub" : project.to ? "Live site" : "Open"}
                   </a>
                 </span>
               </div>
